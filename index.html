@@ -26,7 +26,7 @@
   <link rel="icon" href="favicon.ico" sizes="any"/>
   <link rel="icon" type="image/png" href="logo-mio.png"/>
   <link rel="apple-touch-icon" href="apple-touch-icon.png"/>
-  <meta name="theme-color" content="#141414"/>
+  <meta name="theme-color" content="#c8102e"/>
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 
@@ -294,12 +294,74 @@
     .aviso-vista { background: #8e2b22; color: #fff; text-align: center; font-size: .82rem; padding: .5rem 16px; }
     @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition: none !important; } }
 
+    /* ===== NAVIDAD 2026 (sacar en enero: este bloque + lo marcado NAVIDAD en el HTML y el JS) ===== */
+    :root { --rojo-nav: #c8102e; --rojo-nav-osc: #8e0b20; --verde-nav: #0f7a3d; --verde-nav-osc: #0a5129; --oro-nav: #f4c542; }
+    .promo.navi { background: repeating-linear-gradient(135deg, var(--rojo-nav) 0 18px, var(--rojo-nav-osc) 18px 36px); color: #fff; font-size: .82rem; text-shadow: 0 1px 2px rgba(0,0,0,.35); }
+    .promo.navi b { color: var(--oro-nav); }
+    .promo.navi .sep { color: #ffd7dd; }
+    .promo .feliz { display: inline-block; font-weight: 600; letter-spacing: .04em; margin-right: .4rem; }
+
+    /* Guirnalda de luces colgando del encabezado */
+    .luces { position: absolute; left: 0; right: 0; top: 100%; height: 26px; overflow: hidden; pointer-events: none; display: flex; justify-content: space-around; }
+    .luces::before { content: ""; position: absolute; left: -2%; right: -2%; top: -9px; height: 18px; border-bottom: 2px solid #2e4d2c; border-radius: 0 0 50% 50% / 0 0 100% 100%; }
+    .luces i { position: relative; top: 4px; width: 10px; height: 15px; border-radius: 50% 50% 45% 45% / 60% 60% 40% 40%; background: var(--c); box-shadow: 0 2px 12px 3px var(--c); animation: titila 1.6s ease-in-out infinite; animation-delay: var(--d); }
+    .luces i::before { content: ""; position: absolute; top: -4px; left: 2px; width: 6px; height: 5px; background: #3b3b3b; border-radius: 2px; }
+    .luces i:nth-child(odd) { top: 8px; }
+    @keyframes titila { 0%, 100% { opacity: 1; filter: brightness(1.15); } 50% { opacity: .35; box-shadow: 0 0 2px 0 var(--c); filter: brightness(.8); } }
+
+    /* Portada: cinta y bolas colgantes */
+    .portada { isolation: isolate; }
+    .cinta-nav { justify-self: start; display: inline-flex; align-items: center; gap: .5rem; background: linear-gradient(90deg, var(--rojo-nav), #e63946); color: #fff; font-size: .8rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; padding: .45rem 1rem; border-radius: 999px; box-shadow: 0 4px 16px rgba(200,16,46,.55), inset 0 0 0 2px rgba(244,197,66,.8); }
+    .bolas { position: absolute; top: 0; left: 0; right: 0; height: 0; z-index: 3; pointer-events: none; }
+    .bola { position: absolute; top: 0; width: 2px; height: var(--h); background: rgba(244,197,66,.85); transform-origin: top center; animation: hamaca 3.4s ease-in-out infinite alternate; animation-delay: var(--d); }
+    .bola::after { content: ""; position: absolute; top: 100%; left: 50%; width: var(--t); height: var(--t); transform: translateX(-50%); border-radius: 50%; background: radial-gradient(circle at 32% 30%, #fff 0 8%, var(--c) 30%, var(--c2) 100%); box-shadow: 0 6px 18px rgba(0,0,0,.45), 0 0 18px var(--c); }
+    .bola::before { content: ""; position: absolute; top: calc(100% - 4px); left: 50%; width: 9px; height: 7px; transform: translateX(-50%); background: var(--oro-nav); border-radius: 2px; z-index: 1; }
+    @keyframes hamaca { from { transform: rotate(-7deg); } to { transform: rotate(7deg); } }
+
+    /* Franja de Navidad debajo de la portada */
+    .franja-nav { position: relative; background: linear-gradient(100deg, var(--verde-nav-osc), var(--verde-nav) 45%, var(--rojo-nav) 55%, var(--rojo-nav-osc)); color: #fff; text-align: center; padding: 1.1rem max(16px, env(safe-area-inset-right, 0px)) 1.2rem max(16px, env(safe-area-inset-left, 0px)); overflow: hidden; }
+    .franja-nav::before, .franja-nav::after { content: ""; position: absolute; left: 0; right: 0; height: 6px; background: repeating-linear-gradient(90deg, var(--oro-nav) 0 14px, #fff 14px 28px); }
+    .franja-nav::before { top: 0; } .franja-nav::after { bottom: 0; }
+    .franja-nav h2 { font-size: clamp(1.35rem, 4.5vw, 2.1rem); text-shadow: 0 2px 8px rgba(0,0,0,.35); }
+    .franja-nav h2 .oro { color: var(--oro-nav); }
+    .franja-nav p { font-size: .88rem; color: #fff6e0; margin-top: .25rem; }
+    .franja-nav .emo { display: inline-block; animation: salta 2.2s ease-in-out infinite; }
+    .franja-nav .emo:last-child { animation-delay: 1.1s; }
+    @keyframes salta { 0%, 100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-5px) rotate(-8deg); } }
+
+    /* Gift Card en rojo navideño */
+    .regalo.navi { position: relative; overflow: hidden; background: radial-gradient(circle at 15% 20%, #e63946 0, var(--rojo-nav) 40%, var(--rojo-nav-osc) 100%); color: #fff; padding-block: 2.6rem; }
+    .regalo.navi .sup { color: var(--oro-nav); opacity: 1; }
+    .regalo.navi::before { content: ""; position: absolute; top: 0; bottom: 0; left: 62%; width: 34px; background: linear-gradient(90deg, #b8892a, var(--oro-nav) 40%, #fff2b8 50%, var(--oro-nav) 60%, #b8892a); opacity: .9; }
+    .regalo.navi::after { content: ""; position: absolute; top: 0; bottom: 0; left: calc(62% - 30px); width: 94px; background: radial-gradient(ellipse at center, rgba(255,255,255,.15), transparent 70%); }
+    .regalo.navi .regalo-in { position: relative; z-index: 1; }
+    .regalo.navi .btn-claro { box-shadow: 0 0 0 3px var(--oro-nav); }
+    @media (max-width: 700px) { .regalo.navi::before, .regalo.navi::after { display: none; } }
+
+    /* Encabezados de sección con un toque de color */
+    .sec-cab .sup::before { content: "✦ "; color: var(--rojo-nav); }
+    .sec-cab .sup::after { content: " ✦"; color: var(--verde-nav); }
+
+    /* Pie */
+    .felices { font-family: var(--f-tit); font-size: 1.25rem; line-height: 1.3; background: linear-gradient(90deg, #ff5a6e, var(--oro-nav), #3ddc84, #ff5a6e); background-size: 300% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: brillo 6s linear infinite; }
+    @keyframes brillo { to { background-position: 300% 0; } }
+
+    /* Nieve de colores (cae por encima de todo, no molesta los clics) */
+    .nieve { position: fixed; inset: 0; pointer-events: none; z-index: 250; overflow: hidden; }
+    .copo { position: absolute; top: -40px; left: var(--x); font-size: var(--s); color: var(--c); opacity: .85; text-shadow: 0 0 6px rgba(255,255,255,.9); animation: cae var(--t) linear infinite; animation-delay: var(--d); will-change: transform; }
+    @keyframes cae { from { transform: translate3d(0, -5vh, 0) rotate(0); } 50% { transform: translate3d(var(--v), 50vh, 0) rotate(180deg); } to { transform: translate3d(0, 105vh, 0) rotate(360deg); } }
+
+    @media (prefers-reduced-motion: reduce) {
+      .luces i, .bola, .franja-nav .emo, .felices { animation: none; }
+      .nieve { display: none; }
+    }
+    /* ===== fin NAVIDAD 2026 ===== */
   </style>
 </head>
 <body>
   <a class="saltar" href="#contenido">Saltar al contenido</a>
 
-  <div class="promo"><p><b>3 cuotas sin interés</b> con Visa y Mastercard <span class="sep">·</span> <b>10% off</b> en efectivo <span class="sep">·</span> Envíos a toda CABA</p></div>
+  <div class="promo navi"><p><span class="feliz">🎄 ¡Felices Fiestas!</span> <b>3 cuotas sin interés</b> con Visa y Mastercard <span class="sep">·</span> <b>10% off</b> en efectivo <span class="sep">·</span> Envíos a toda CABA</p></div>
 
   <header class="cab">
     <div class="cab-in">
@@ -317,12 +379,25 @@
     </svg><span>WhatsApp</span></a>
       <button class="hamb" id="hamb" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
     </div>
+    <div class="luces" id="luces" aria-hidden="true"></div><!-- NAVIDAD -->
   </header>
 
   <main id="contenido">
   <section class="portada" id="inicio">
+    <div class="bolas" aria-hidden="true"><!-- NAVIDAD -->
+      <span class="bola" style="left:6%;--h:46px;--t:30px;--c:#e63946;--c2:#7a0a1a;--d:0s"></span>
+      <span class="bola" style="left:15%;--h:78px;--t:24px;--c:#f4c542;--c2:#8a6410;--d:-1.2s"></span>
+      <span class="bola" style="left:24%;--h:34px;--t:34px;--c:#2ecc71;--c2:#0a5129;--d:-2s"></span>
+      <span class="bola" style="left:33%;--h:62px;--t:22px;--c:#3a86ff;--c2:#0b2a6b;--d:-.6s"></span>
+      <span class="bola" style="left:42%;--h:40px;--t:28px;--c:#ff4fa3;--c2:#7a0a45;--d:-2.6s"></span>
+      <span class="bola" style="left:58%;--h:54px;--t:32px;--c:#e63946;--c2:#7a0a1a;--d:-1.6s"></span>
+      <span class="bola" style="left:70%;--h:30px;--t:26px;--c:#f4c542;--c2:#8a6410;--d:-.3s"></span>
+      <span class="bola" style="left:82%;--h:70px;--t:30px;--c:#2ecc71;--c2:#0a5129;--d:-2.9s"></span>
+      <span class="bola" style="left:93%;--h:42px;--t:24px;--c:#3a86ff;--c2:#0b2a6b;--d:-1s"></span>
+    </div>
     <img class="portada-foto" src="local-mio.jpg" alt="Frente del local MIO — La Rioja 2186, Parque Patricios" width="1400" height="1203" fetchpriority="high"/>
     <div class="portada-txt">
+      <p class="cinta-nav"><span aria-hidden="true">🎁</span> Regalos de Navidad <span aria-hidden="true">🎄</span></p><!-- NAVIDAD -->
       <p class="sup">Ropa de hombre · Parque Patricios · Buenos Aires</p>
       <h1><span class="sr-only">MIO, El buen vestir. Ropa de hombre en Parque Patricios: </span>Desde 1968 vistiendo a los hombres. <em>Incluso cuando encontrar talle es difícil.</em></h1>
       <p class="portada-sub">Las mejores marcas de ropa de hombre, en un solo lugar. Pedidos por WhatsApp con atención personalizada.</p>
@@ -332,6 +407,10 @@
       </div>
     </div>
   </section>
+  <div class="franja-nav"><!-- NAVIDAD -->
+    <h2><span class="emo" aria-hidden="true">🎅</span> Esta Navidad, <span class="oro">regalá MIO</span> <span class="emo" aria-hidden="true">🎄</span></h2>
+    <p>Elegí el regalo por WhatsApp y te asesoramos · Gift Cards · Envíos a toda CABA</p>
+  </div>
   <ul class="datos" aria-label="Por qué MIO">
     <li><b><span data-anios>58</span> años</b>en Parque Patricios</li>
     <li><b>Hasta 5XL</b>y sacos talle 64</li>
@@ -925,9 +1004,9 @@
     </div>
   </section>
 
-  <section class="regalo" id="gift-card" aria-label="Gift Card">
+  <section class="regalo navi" id="gift-card" aria-label="Gift Card">
     <div class="caja regalo-in">
-      <div><p class="sup">Gift Card MIO</p><h2>¿No sabés qué regalarle?</h2><p>Regalale una Gift Card de MIO y que él elija.</p></div>
+      <div><p class="sup">🎁 Gift Card MIO · Navidad</p><h2>¿No sabés qué regalarle esta Navidad?</h2><p>Regalale una Gift Card de MIO y que él elija.</p></div>
       <a href="https://wa.me/541170583706?text=Hola%2C%20quiero%20una%20Gift%20Card%20de%20MIO" target="_blank" rel="noopener noreferrer" class="btn btn-claro">Pedí tu Gift Card</a>
     </div>
   </section>
@@ -1022,9 +1101,10 @@
   </main>
 
   <footer class="pie">
+    <p class="felices">¡Felices Fiestas y un próspero 2027! 🎄✨</p><!-- NAVIDAD -->
     <img src="logo-mio.png" alt="MIO — La Rioja 2186" width="128" height="128" loading="lazy"/>
     <p>© <span id="anio">2026</span> MIO, El buen vestir · Indumentaria masculina · <a href="https://www.google.com/maps/search/?api=1&amp;query=Mio+El+Buen+Vestir+La+Rioja+2186+CABA" target="_blank" rel="noopener noreferrer">La Rioja 2186, Parque Patricios, CABA</a></p>
-    <p class="version">Versión <span id="web-version">1.8</span> · actualizada el 27/11/2026</p>
+    <p class="version">Versión <span id="web-version">1.9</span> · actualizada el 04/12/2026</p>
   </footer>
 
   <div class="zoom" id="zoom" hidden role="dialog" aria-modal="true" aria-label="Foto ampliada">
@@ -1184,6 +1264,37 @@
       });
     })();
 
+  </script>
+  <script>
+    // NAVIDAD 2026: guirnalda de luces y nieve de colores
+    (function () {
+      const cols = ['#ff3b3b', '#ffd23f', '#2ee86b', '#3aa0ff', '#ff4fd8', '#ff8c1a'];
+      const luces = document.getElementById('luces');
+      function armarLuces() {
+        const n = Math.max(10, Math.round(window.innerWidth / 38));
+        let html = '';
+        for (let i = 0; i < n; i++) html += '<i style="--c:' + cols[i % cols.length] + ';--d:' + (-(i % 4) * .4).toFixed(1) + 's"></i>';
+        luces.innerHTML = html;
+      }
+      armarLuces();
+      let t; window.addEventListener('resize', () => { clearTimeout(t); t = setTimeout(armarLuces, 200); });
+
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const nieve = document.createElement('div');
+      nieve.className = 'nieve'; nieve.setAttribute('aria-hidden', 'true');
+      const copos = ['❄', '❅', '❆', '✦', '•'];
+      const cant = window.innerWidth < 700 ? 22 : 40;
+      const ncol = ['#ffffff', '#ffffff', '#ff5a6e', '#f4c542', '#3ddc84', '#7cc4ff', '#ffffff'];
+      let html = '';
+      for (let i = 0; i < cant; i++) {
+        const s = 10 + Math.random() * 16;
+        html += '<span class="copo" style="--x:' + (Math.random() * 100).toFixed(1) + 'vw;--s:' + s.toFixed(0) + 'px;--c:' + ncol[i % ncol.length] +
+          ';--t:' + (9 + Math.random() * 10).toFixed(1) + 's;--d:' + (-Math.random() * 18).toFixed(1) + 's;--v:' + (Math.random() * 60 - 30).toFixed(0) + 'px">' +
+          copos[i % copos.length] + '</span>';
+      }
+      nieve.innerHTML = html;
+      document.body.appendChild(nieve);
+    })();
   </script>
 </body>
 </html>
