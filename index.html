@@ -294,6 +294,9 @@
     .aviso-vista { background: #8e2b22; color: #fff; text-align: center; font-size: .82rem; padding: .5rem 16px; }
     @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition: none !important; } }
 
+    /* AVISO DÍA ESPECIAL (se oculta solo después de la fecha) */
+    .aviso-dia { background: var(--oro); color: var(--negro); text-align: center; font-size: .9rem; font-weight: 600; padding: .55rem 16px; letter-spacing: .01em; }
+    .aviso-dia[hidden] { display: none; }
     /* ===== NAVIDAD 2026 (sacar en enero: este bloque + lo marcado NAVIDAD en el HTML y el JS) ===== */
     :root { --rojo-nav: #c8102e; --rojo-nav-osc: #8e0b20; --verde-nav: #0f7a3d; --verde-nav-osc: #0a5129; --oro-nav: #f4c542; }
     .promo.navi { background: repeating-linear-gradient(135deg, var(--rojo-nav) 0 18px, var(--rojo-nav-osc) 18px 36px); color: #fff; font-size: .82rem; text-shadow: 0 1px 2px rgba(0,0,0,.35); }
@@ -586,6 +589,7 @@
   <a class="saltar" href="#contenido">Saltar al contenido</a>
 
   <div class="promo navi"><p><span class="feliz">🎄 ¡Felices Fiestas!</span> <b>3 cuotas sin interés</b> con Visa y Mastercard <span class="sep">·</span> <b>10% off</b> en efectivo <span class="sep">·</span> Envíos a toda CABA</p></div>
+  <div class="aviso-dia" id="avisoDia" data-hasta="2026-12-20" hidden>📣 <b>Hoy domingo 20 de diciembre estamos abiertos hasta las 13:30 hs.</b> ¡Te esperamos en La Rioja 2186!</div>
 
   <header class="cab">
     <div class="cab-in">
@@ -1337,7 +1341,7 @@
     <p class="felices">¡Felices Fiestas y un próspero 2027! 🎄✨</p><!-- NAVIDAD -->
     <img src="logo-mio.png" alt="MIO — La Rioja 2186" width="128" height="128" loading="lazy"/>
     <p>© <span id="anio">2026</span> MIO, El buen vestir · Indumentaria masculina · <a href="https://www.google.com/maps/search/?api=1&amp;query=Mio+El+Buen+Vestir+La+Rioja+2186+CABA" target="_blank" rel="noopener noreferrer">La Rioja 2186, Parque Patricios, CABA</a></p>
-    <p class="version">Versión <span id="web-version">2.0</span> · actualizada el 04/12/2026</p>
+    <p class="version">Versión <span id="web-version">2.1</span> · actualizada el 20/12/2026</p>
   </footer>
 
   <div class="zoom" id="zoom" hidden role="dialog" aria-modal="true" aria-label="Foto ampliada">
@@ -1373,6 +1377,10 @@
       const p = new Intl.DateTimeFormat('en-US', { timeZone: 'America/Argentina/Buenos_Aires', weekday: 'short', hour: 'numeric', minute: 'numeric', hourCycle: 'h23' }).formatToParts(fecha);
       const dia = p.find(x => x.type === 'weekday').value;
       const min = parseInt(p.find(x => x.type === 'hour').value, 10) * 60 + parseInt(p.find(x => x.type === 'minute').value, 10);
+      // Domingos especiales abiertos (fecha de Buenos Aires: [desde, hasta] en minutos)
+      const fechaBA = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Argentina/Buenos_Aires' }).format(fecha);
+      const especiales = { '2026-12-20': [570, 810] };
+      if (especiales[fechaBA]) return min >= especiales[fechaBA][0] && min < especiales[fechaBA][1];
       if (dia === 'Sun') return false;
       return (min >= 570 && min < 810) || (min >= 930 && min < 1170);
     }
@@ -1385,6 +1393,13 @@
     }
 
     
+
+    // Aviso de día especial: se muestra solo hasta la fecha indicada (hora de Buenos Aires)
+    const avisoDia = document.getElementById('avisoDia');
+    if (avisoDia) {
+      const hoyBA = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Argentina/Buenos_Aires' }).format(new Date());
+      avisoDia.hidden = hoyBA > avisoDia.dataset.hasta;
+    }
 
     // Cada prenda: botón "Pedir por WhatsApp" con el nombre de la prenda
     function linkWhatsApp(prenda) {
